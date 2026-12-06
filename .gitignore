@@ -1,0 +1,15 @@
+.venv*/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.pth
+.env
+artifacts/local-smoke/
+artifacts/**/*.failed-*/
+report/*.aux
+report/*.atfi
+report/*.log
+report/*.out

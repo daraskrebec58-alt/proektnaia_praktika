@@ -1,0 +1,267 @@
+{
+  "backend": "huggingface",
+  "checkpoint": null,
+  "data_stats": {
+    "test": {
+      "stories": 512,
+      "target_tokens": 64426,
+      "truncated": 469
+    },
+    "train": {
+      "stories": 1024,
+      "target_tokens": 129055,
+      "truncated": 945
+    },
+    "val": {
+      "stories": 512,
+      "target_tokens": 64721,
+      "truncated": 479
+    }
+  },
+  "fresh_adapter_logits_identical": true,
+  "initial_adapter_sha256": "9994f263aa252f11415c8e9764ef2c8b1120555fbd8d751196892f8f5deb4a38",
+  "kl_support_count": 151669,
+  "memory_after_loading": {
+    "cuda_free_mib": 10325.8125,
+    "peak_allocated_mib": 4438.626953125,
+    "peak_reserved_mib": 4454.0
+  },
+  "memory_start": {
+    "cuda_free_mib": 14807.8125,
+    "peak_allocated_mib": 0.0,
+    "peak_reserved_mib": 0.0
+  },
+  "mode": "kd",
+  "output_vocab_size": 151936,
+  "phase": "runs",
+  "profile": "pilot",
+  "resolved_config": {
+    "data": {
+      "max_length": 128,
+      "shuffle_buffer": 4096,
+      "sizes": {
+        "test": 512,
+        "train": 1024,
+        "val": 512
+      }
+    },
+    "data_seed": 42,
+    "hard_alpha": 0.5,
+    "lora": {
+      "bias": "none",
+      "lora_alpha": 16,
+      "lora_dropout": 0.0,
+      "r": 8,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "optimizer": {
+      "lr": 0.0001,
+      "max_grad_norm": 1.0,
+      "warmup": 10,
+      "weight_decay": 0.01
+    },
+    "pilot": {
+      "steps": 4,
+      "val_examples": 32
+    },
+    "seeds": [
+      17,
+      42,
+      123
+    ],
+    "smoke": {
+      "accumulation": 2,
+      "eval_steps": [
+        0,
+        1,
+        2
+      ],
+      "max_length": 20,
+      "microbatch": 2,
+      "seeds": [
+        17
+      ],
+      "sizes": {
+        "test": 4,
+        "train": 8,
+        "val": 4
+      },
+      "warmup": 1
+    },
+    "sources": {
+      "dataset": {
+        "repo": "roneneldan/TinyStories",
+        "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64"
+      },
+      "student": {
+        "repo": "Qwen/Qwen3-0.6B-Base",
+        "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+      },
+      "teacher": {
+        "repo": "Qwen/Qwen3-1.7B-Base",
+        "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+      }
+    },
+    "temperatures": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "train": {
+      "accumulation": 8,
+      "epochs": 1,
+      "eval_steps": [
+        0,
+        32,
+        64,
+        96,
+        128
+      ],
+      "gradient_checkpointing": false,
+      "microbatch": 1,
+      "planned_steps": 128
+    }
+  },
+  "runtime": {
+    "capability": [
+      7,
+      5
+    ],
+    "cuda": "13.0",
+    "cudnn": 92801,
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "gpu_bytes": 15637086208,
+    "precision": {
+      "autocast": "fp16",
+      "frozen_weights": "fp16",
+      "grad_scaler": true,
+      "loss": "fp32",
+      "trainable_weights": "fp32"
+    },
+    "versions": {
+      "accelerate": "1.10.1",
+      "datasets": "4.0.0",
+      "huggingface-hub": "0.34.4",
+      "numpy": "2.4.6",
+      "peft": "0.17.1",
+      "pyarrow": "26.0.1",
+      "python": "3.13.16",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.21.4",
+      "torch": "2.14.1+cu130",
+      "transformers": "4.55.4"
+    }
+  },
+  "seed": 17,
+  "selection_sha256": null,
+  "signature": {
+    "code_sha256": "98eab36eb93a93b3dc7996c2668fbddd94df3cd7c925b7a2a748f637eeb8e8b8",
+    "manifest_sha256": "be6efbda0f5abaf979734bbf09835e6b2021792c447d0f7da3aad35d8a9ff08a",
+    "protocol_sha256": "3aa2e9896e320eb0d5b70e17a52db418b0cbb4188907303424e802431a03558b"
+  },
+  "sources": {
+    "dataset": {
+      "repo": "roneneldan/TinyStories",
+      "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64"
+    },
+    "student": {
+      "repo": "Qwen/Qwen3-0.6B-Base",
+      "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+    },
+    "teacher": {
+      "repo": "Qwen/Qwen3-1.7B-Base",
+      "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+    }
+  },
+  "temperature": 1,
+  "tokenizers": {
+    "student": {
+      "pad_id": 151643,
+      "special_ids": {
+        "additional_special_tokens": [
+          151644,
+          151645,
+          151646,
+          151647,
+          151648,
+          151649,
+          151650,
+          151651,
+          151652,
+          151653,
+          151654,
+          151655,
+          151656
+        ],
+        "all_special_ids": [
+          151643,
+          151644,
+          151645,
+          151646,
+          151647,
+          151648,
+          151649,
+          151650,
+          151651,
+          151652,
+          151653,
+          151654,
+          151655,
+          151656
+        ],
+        "eos_token": 151643,
+        "pad_token": 151643
+      },
+      "tokenizer_json_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "vocab_count": 151669,
+      "vocab_sha256": "759823ef86739e3f35af1ae94dc5d98f76fb0d4cfe2dc5b543e61217fcc86c50"
+    },
+    "teacher": {
+      "pad_id": 151643,
+      "special_ids": {
+        "additional_special_tokens": [
+          151644,
+          151645,
+          151646,
+          151647,
+          151648,
+          151649,
+          151650,
+          151651,
+          151652,
+          151653,
+          151654,
+          151655,
+          151656
+        ],
+        "all_special_ids": [
+          151643,
+          151644,
+          151645,
+          151646,
+          151647,
+          151648,
+          151649,
+          151650,
+          151651,
+          151652,
+          151653,
+          151654,
+          151655,
+          151656
+        ],
+        "eos_token": 151643,
+        "pad_token": 151643
+      },
+      "tokenizer_json_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "vocab_count": 151669,
+      "vocab_sha256": "759823ef86739e3f35af1ae94dc5d98f76fb0d4cfe2dc5b543e61217fcc86c50"
+    }
+  },
+  "trainable_parameters": 1146880
+}

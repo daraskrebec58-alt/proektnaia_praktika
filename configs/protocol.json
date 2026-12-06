@@ -1,0 +1,90 @@
+{
+  "sources": {
+    "student": {
+      "repo": "Qwen/Qwen3-0.6B-Base",
+      "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+    },
+    "teacher": {
+      "repo": "Qwen/Qwen3-1.7B-Base",
+      "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+    },
+    "dataset": {
+      "repo": "roneneldan/TinyStories",
+      "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64"
+    }
+  },
+  "data_seed": 42,
+  "temperatures": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "seeds": [
+    17,
+    42,
+    123
+  ],
+  "hard_alpha": 0.5,
+  "lora": {
+    "r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "bias": "none"
+  },
+  "optimizer": {
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1,
+    "warmup": 10
+  },
+  "train": {
+    "microbatch": 1,
+    "accumulation": 8,
+    "epochs": 1,
+    "eval_steps": [
+      0,
+      32,
+      64,
+      96,
+      128
+    ],
+    "gradient_checkpointing": false
+  },
+  "data": {
+    "sizes": {
+      "train": 1024,
+      "val": 512,
+      "test": 512
+    },
+    "max_length": 128,
+    "shuffle_buffer": 4096
+  },
+  "pilot": {
+    "steps": 4,
+    "val_examples": 32
+  },
+  "smoke": {
+    "sizes": {
+      "train": 8,
+      "val": 4,
+      "test": 4
+    },
+    "max_length": 20,
+    "microbatch": 2,
+    "accumulation": 2,
+    "warmup": 1,
+    "eval_steps": [
+      0,
+      1,
+      2
+    ],
+    "seeds": [
+      17
+    ]
+  }
+}
