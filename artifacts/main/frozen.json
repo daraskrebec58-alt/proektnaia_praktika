@@ -1,0 +1,236 @@
+{
+  "decision": "Пилоты прошли на Tesla T4, пик резерва 5218 МиБ. Оценка основной серии с запасом 2.48 ч. Зафиксирован план с тремя seed.",
+  "pilot": {
+    "projected_sweep_hours_with_25pct_margin": 2.4802141149138834,
+    "runs": [
+      {
+        "optimizer_steps": 4,
+        "peak_allocated_mib": 5163.4140625,
+        "peak_reserved_mib": 5218.0,
+        "projected_run_seconds": 420.1774500559991,
+        "runtime": {
+          "capability": [
+            7,
+            5
+          ],
+          "cuda": "13.0",
+          "cudnn": 92801,
+          "device": "cuda",
+          "gpu": "Tesla T4",
+          "gpu_bytes": 15637086208,
+          "precision": {
+            "autocast": "fp16",
+            "frozen_weights": "fp16",
+            "grad_scaler": true,
+            "loss": "fp32",
+            "trainable_weights": "fp32"
+          },
+          "versions": {
+            "accelerate": "1.10.1",
+            "datasets": "4.0.0",
+            "huggingface-hub": "0.34.4",
+            "numpy": "2.4.6",
+            "peft": "0.17.1",
+            "pyarrow": "26.0.1",
+            "python": "3.13.16",
+            "safetensors": "0.8.0",
+            "tokenizers": "0.21.4",
+            "torch": "2.14.1+cu130",
+            "transformers": "4.55.4"
+          }
+        },
+        "status": {
+          "optimizer_steps": 4,
+          "seconds": 98.87390606100001,
+          "skipped_optimizer_steps": 0,
+          "state": "complete",
+          "tokens_seen": 4061
+        },
+        "temperature": 1,
+        "tokens_seen": 4061,
+        "update_seconds": 7.769174502999988,
+        "val_seconds": 4.289096648999987
+      },
+      {
+        "optimizer_steps": 4,
+        "peak_allocated_mib": 5163.4140625,
+        "peak_reserved_mib": 5218.0,
+        "projected_run_seconds": 394.65146570400157,
+        "runtime": {
+          "capability": [
+            7,
+            5
+          ],
+          "cuda": "13.0",
+          "cudnn": 92801,
+          "device": "cuda",
+          "gpu": "Tesla T4",
+          "gpu_bytes": 15637086208,
+          "precision": {
+            "autocast": "fp16",
+            "frozen_weights": "fp16",
+            "grad_scaler": true,
+            "loss": "fp32",
+            "trainable_weights": "fp32"
+          },
+          "versions": {
+            "accelerate": "1.10.1",
+            "datasets": "4.0.0",
+            "huggingface-hub": "0.34.4",
+            "numpy": "2.4.6",
+            "peft": "0.17.1",
+            "pyarrow": "26.0.1",
+            "python": "3.13.16",
+            "safetensors": "0.8.0",
+            "tokenizers": "0.21.4",
+            "torch": "2.14.1+cu130",
+            "transformers": "4.55.4"
+          }
+        },
+        "status": {
+          "optimizer_steps": 4,
+          "seconds": 29.226423280000006,
+          "skipped_optimizer_steps": 0,
+          "state": "complete",
+          "tokens_seen": 4061
+        },
+        "temperature": 8,
+        "tokens_seen": 4061,
+        "update_seconds": 6.877170252000042,
+        "val_seconds": 4.364550441000006
+      }
+    ],
+    "signature": {
+      "code_sha256": "98eab36eb93a93b3dc7996c2668fbddd94df3cd7c925b7a2a748f637eeb8e8b8",
+      "manifest_sha256": "be6efbda0f5abaf979734bbf09835e6b2021792c447d0f7da3aad35d8a9ff08a",
+      "protocol_sha256": "3aa2e9896e320eb0d5b70e17a52db418b0cbb4188907303424e802431a03558b"
+    }
+  },
+  "resolved_config": {
+    "data": {
+      "max_length": 128,
+      "shuffle_buffer": 4096,
+      "sizes": {
+        "test": 512,
+        "train": 1024,
+        "val": 512
+      }
+    },
+    "data_seed": 42,
+    "hard_alpha": 0.5,
+    "lora": {
+      "bias": "none",
+      "lora_alpha": 16,
+      "lora_dropout": 0.0,
+      "r": 8,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "optimizer": {
+      "lr": 0.0001,
+      "max_grad_norm": 1.0,
+      "warmup": 10,
+      "weight_decay": 0.01
+    },
+    "pilot": {
+      "steps": 4,
+      "val_examples": 32
+    },
+    "seeds": [
+      17,
+      42,
+      123
+    ],
+    "smoke": {
+      "accumulation": 2,
+      "eval_steps": [
+        0,
+        1,
+        2
+      ],
+      "max_length": 20,
+      "microbatch": 2,
+      "seeds": [
+        17
+      ],
+      "sizes": {
+        "test": 4,
+        "train": 8,
+        "val": 4
+      },
+      "warmup": 1
+    },
+    "sources": {
+      "dataset": {
+        "repo": "roneneldan/TinyStories",
+        "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64"
+      },
+      "student": {
+        "repo": "Qwen/Qwen3-0.6B-Base",
+        "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+      },
+      "teacher": {
+        "repo": "Qwen/Qwen3-1.7B-Base",
+        "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+      }
+    },
+    "temperatures": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "train": {
+      "accumulation": 8,
+      "epochs": 1,
+      "eval_steps": [
+        0,
+        32,
+        64,
+        96,
+        128
+      ],
+      "gradient_checkpointing": false,
+      "microbatch": 1,
+      "planned_steps": 128
+    }
+  },
+  "runtime": {
+    "capability": [
+      7,
+      5
+    ],
+    "cuda": "13.0",
+    "cudnn": 92801,
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "gpu_bytes": 15637086208,
+    "precision": {
+      "autocast": "fp16",
+      "frozen_weights": "fp16",
+      "grad_scaler": true,
+      "loss": "fp32",
+      "trainable_weights": "fp32"
+    },
+    "versions": {
+      "accelerate": "1.10.1",
+      "datasets": "4.0.0",
+      "huggingface-hub": "0.34.4",
+      "numpy": "2.4.6",
+      "peft": "0.17.1",
+      "pyarrow": "26.0.1",
+      "python": "3.13.16",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.21.4",
+      "torch": "2.14.1+cu130",
+      "transformers": "4.55.4"
+    }
+  },
+  "signature": {
+    "code_sha256": "98eab36eb93a93b3dc7996c2668fbddd94df3cd7c925b7a2a748f637eeb8e8b8",
+    "manifest_sha256": "be6efbda0f5abaf979734bbf09835e6b2021792c447d0f7da3aad35d8a9ff08a",
+    "protocol_sha256": "3aa2e9896e320eb0d5b70e17a52db418b0cbb4188907303424e802431a03558b"
+  }
+}

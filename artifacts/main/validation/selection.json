@@ -1,0 +1,15 @@
+{
+  "condition": "kd_t1",
+  "rule": "minimum mean val NLL; lower temperature breaks exact ties",
+  "signature": {
+    "code_sha256": "98eab36eb93a93b3dc7996c2668fbddd94df3cd7c925b7a2a748f637eeb8e8b8",
+    "manifest_sha256": "be6efbda0f5abaf979734bbf09835e6b2021792c447d0f7da3aad35d8a9ff08a",
+    "protocol_sha256": "3aa2e9896e320eb0d5b70e17a52db418b0cbb4188907303424e802431a03558b"
+  },
+  "temperature": 1,
+  "test_conditions": [
+    "kd_t1",
+    "hard_only"
+  ],
+  "validation_sha256": "1fad5e90d1e09d7db5e85405bb926e170de2217145753e9865ee14e73ff309db"
+}
