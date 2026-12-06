@@ -1,0 +1,15 @@
+{
+  "cuda_free_mib": 13327.8125,
+  "final_val": {
+    "ce_sum": 122822.31159973145,
+    "nll": 1.8977196211389107,
+    "ppl": 6.6706654404719155,
+    "seconds": 24.710632602999965,
+    "tokens": 64721
+  },
+  "optimizer_steps": 0,
+  "peak_allocated_mib": 1339.14306640625,
+  "peak_reserved_mib": 1444.0,
+  "seconds": 31.12023160299998,
+  "tokens_seen": 0
+}
