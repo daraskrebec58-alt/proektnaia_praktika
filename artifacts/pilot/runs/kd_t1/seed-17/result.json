@@ -1,0 +1,21 @@
+{
+  "cuda_free_mib": 9553.8125,
+  "final_adapter_sha256": "f1b66bed49f8d1651013c4ae2d4d1bb2bc0e8fededd9cd570174802c819ee2b9",
+  "final_val": {
+    "ce_sum": 7467.006484985352,
+    "nll": 1.847811552829832,
+    "ppl": 6.345916612006258,
+    "seconds": 1.9956797439999718,
+    "tokens": 4041
+  },
+  "optimizer_steps": 4,
+  "peak_allocated_mib": 5163.4140625,
+  "peak_reserved_mib": 5218.0,
+  "pilot_val_stories": 32,
+  "projected_run_seconds": 420.1774500559991,
+  "seconds": 98.87390606100001,
+  "tokens_seen": 4061,
+  "train_order_sha256": "390684088f07bb9ef73a7fc99d67bb7c0bce2909a78a7816e9fcc91d0e28edc9",
+  "update_seconds": 7.769174502999988,
+  "val_seconds": 4.289096648999987
+}
