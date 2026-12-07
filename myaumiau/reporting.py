@@ -68,7 +68,7 @@ def report_code_hash(artifacts, notebook):
     if expected == local:
         return local
     if notebook.is_file():
-        prefix = "# team32:"
+        prefix = "# myaumiau:"
         sections = {}
         for cell in read_json(notebook)["cells"]:
             if cell["cell_type"] == "code":
@@ -83,7 +83,7 @@ def report_code_hash(artifacts, notebook):
 def build_report(args, cfg):
     report = args.report_dir.resolve()
     generated = report / "generated"
-    run_code_hash = report_code_hash(args.artifacts, Path(__file__).resolve().parents[1] / "team32_colab.ipynb")
+    run_code_hash = report_code_hash(args.artifacts, Path(__file__).resolve().parents[1] / "myaumiau_colab.ipynb")
     generated.mkdir(parents=True, exist_ok=True)
     (generated / "protocol.tex").write_text(configured_method(cfg), encoding="utf-8")
     for name in ("data.tex", "pilot.tex", "validation.tex", "test.tex", "analysis.tex",
