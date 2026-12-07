@@ -1,15 +1,19 @@
+# Python and local environment
 .venv*/
 __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
-*.safetensors
-*.bin
-*.pt
-*.pth
+*.pyc
 .env
+
+# Temporary/failed local runs
 artifacts/local-smoke/
 artifacts/**/*.failed-*/
+
+# LaTeX build files
 report/*.aux
 report/*.atfi
 report/*.log
 report/*.out
+
+# Keep experimental results and LoRA *.safetensors checkpoints.
